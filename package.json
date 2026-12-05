@@ -54,9 +54,9 @@
 		"wrangler": "4.169.0"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.80.0",
+		"@lucide/svelte": "^1.86.0",
 		"runed": "^0.38.0",
-		"tailwind-merge": "^3.7.1",
+		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^4.0.2"
 	},
 	"prettier": {
