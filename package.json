@@ -30,7 +30,7 @@
 		"@sveltejs/vite-plugin-svelte": "7.3.2",
 		"@tailwindcss/vite": "4.3.5",
 		"@types/node": "26.6.11",
-		"bits-ui": "^2.22.0",
+		"bits-ui": "^2.24.0",
 		"clsx": "^2.1.1",
 		"dompurify": "3.5.0",
 		"eslint": "10.16.0",
@@ -54,9 +54,9 @@
 		"wrangler": "4.169.0"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.80.0",
+		"@lucide/svelte": "^1.89.0",
 		"runed": "^0.38.0",
-		"tailwind-merge": "^3.7.1",
+		"tailwind-merge": "^3.7.3",
 		"tailwind-variants": "^4.0.2"
 	},
 	"prettier": {
