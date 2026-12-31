@@ -33,7 +33,17 @@ jobs:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
       - run: bun run check
-      - run: bun run lint
+      - run: bunx prettier --check .
+      - name: Install Bun with native Svelte linting
+        env:
+          URL: https://github.com/stickerdaniel/bun/releases/download/svelte-lint-dafcdb57/bun-linux-x64.zip
+          SHA256: 602f2859327ef6edccb23af765bec00e5734a9a80002eb56653ee9e1eb09fc92
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/bun-lint.zip" "$URL"
+          echo "$SHA256  $RUNNER_TEMP/bun-lint.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/bun-lint.zip" -d "$RUNNER_TEMP"
+      - name: Lint
+        run: '"$RUNNER_TEMP/bun-linux-x64/bun" lint --no-script --flavor=eslint --max-warnings 0 .'
       - run: bun run build
       # No --with-deps: ubuntu-latest already ships Chrome's libraries, and its apt
       # mirror can stall past the job timeout. A missing library fails the test launch.
