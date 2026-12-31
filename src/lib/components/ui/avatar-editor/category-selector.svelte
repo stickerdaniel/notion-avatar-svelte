@@ -82,8 +82,8 @@
 	</div>
 
 	{#each categories as category (category.id)}
-		{@const selectedIndex = currentSelectedItems[category.id]}
-		{@const selectedValue = selectedIndex === null ? '' : String(selectedIndex)}
+		{const selectedIndex = $derived(currentSelectedItems[category.id])}
+		{const selectedValue = $derived(selectedIndex === null ? '' : String(selectedIndex))}
 		<Tabs.Content value={category.id} class="mt-0 h-fit lg:w-[12.2rem]">
 			<ScrollArea class="h-104 w-full rounded-md border">
 				<RadioToggleGroup.Root
@@ -94,8 +94,8 @@
 					aria-label={`${category.name} items`}
 				>
 					{#each { length: category.maxItems }, index (index)}
-						{@const imageSrc = getPartImagePath(category.id, index)}
-						{@const itemValue = String(index)}
+						{const imageSrc = $derived(getPartImagePath(category.id, index))}
+						{const itemValue = $derived(String(index))}
 						<RadioToggleGroup.Item
 							value={itemValue}
 							aria-label={`Select ${category.name} ${index + 1}`}
